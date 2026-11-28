@@ -20,12 +20,21 @@ export async function POST(request, { params }) {
     if (value) headers.set(name, value);
   }
 
-  const upstream = await fetch(`${config.apiUrl}/api/auth/${path}`, {
-    method: "POST",
-    headers,
-    body: await request.text(),
-    cache: "no-store",
-  });
+  let upstream;
+  try {
+    upstream = await fetch(`${config.apiUrl}/api/auth/${path}`, {
+      method: "POST",
+      headers,
+      body: await request.text(),
+      cache: "no-store",
+    });
+  } catch (error) {
+    console.error(`Auth proxy request failed for ${path}:`, error);
+    return Response.json(
+      { message: "Authentication service is unavailable. Please try again." },
+      { status: 502 },
+    );
+  }
 
   const responseHeaders = new Headers();
   const contentType = upstream.headers.get("content-type");
