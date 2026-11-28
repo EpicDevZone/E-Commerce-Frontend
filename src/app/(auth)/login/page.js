@@ -1,6 +1,6 @@
 "use client";
 
-import { login } from "@/api/auth";
+import { getAuthErrorMessage, login } from "@/api/auth";
 import { FORGOT_PASSWORD_ROUTE, REGISTER_ROUTE } from "@/constants/routes";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
@@ -19,25 +19,32 @@ function LoginPage() {
 
   const { t } = useTranslation();
 
-  function submitForm(data) {
+  async function submitForm(data) {
     setLoading(true);
 
-    login(data)
-      .then((res) => {
-        loginUser({ user: res.data });
+    try {
+      const { data: responseData } = await login(data);
+      const user = responseData?.user ?? responseData;
+      const token = responseData?.token ?? user?.token;
 
-        localStorage.setItem("authToken", res.data.token);
+      if (!user || typeof user !== "object") {
+        throw new Error("The server returned an invalid login response.");
+      }
 
-        toast.success(t("login.success"));
-      })
-      .catch((error) => {
-        toast.error(
-          error?.response?.data?.message ||
-            error?.message ||
-            "Something went wrong",
-        );
-      })
-      .finally(() => setLoading(false));
+      loginUser({ user });
+      if (token) localStorage.setItem("authToken", token);
+
+      toast.success(t("login.success"));
+    } catch (error) {
+      toast.error(
+        getAuthErrorMessage(
+          error,
+          "Unable to sign in. Please check your connection and try again.",
+        ),
+      );
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (

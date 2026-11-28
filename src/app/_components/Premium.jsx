@@ -2,9 +2,16 @@ import { getProducts } from "@/api/products";
 import ProductCard from "../products/_components/ProductCard";
 
 const Premium = async () => {
-  const products = await getProducts({
-    filter: JSON.stringify({ limit: 4, category: "Smartphones" }),
-  });
+  let products = [];
+
+  try {
+    const result = await getProducts({
+      filter: JSON.stringify({ limit: 4, category: "Smartphones" }),
+    });
+    products = Array.isArray(result) ? result : [];
+  } catch (error) {
+    console.error("Unable to load premium smartphones:", error);
+  }
 
   return (
     <section id="smartphones" className="py-20 dark:bg-gray-900 dark:text-white">
@@ -23,6 +30,11 @@ const Premium = async () => {
             <ProductCard key={product._id} product={product} />
           ))}
         </div>
+        {products.length === 0 && (
+          <p className="py-6 text-center text-slate-500 dark:text-gray-400">
+            Smartphones are temporarily unavailable.
+          </p>
+        )}
       </div>
     </section>
   );

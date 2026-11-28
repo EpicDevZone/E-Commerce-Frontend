@@ -5,9 +5,16 @@ import Link from "next/link";
 import { PRODUCTS_ROUTE } from "@/constants/routes";
 
 const Featured = async () => {
-  const products = await getProducts({
-    filter: JSON.stringify({ limit: 4 }),
-  });
+  let products = [];
+
+  try {
+    const result = await getProducts({
+      filter: JSON.stringify({ limit: 4 }),
+    });
+    products = Array.isArray(result) ? result : [];
+  } catch (error) {
+    console.error("Unable to load featured products:", error);
+  }
 
   return (
     <section
@@ -27,6 +34,11 @@ const Featured = async () => {
             <ProductCard key={product._id} product={product} />
           ))}
         </div>
+        {products.length === 0 && (
+          <p className="py-6 text-center text-slate-500 dark:text-gray-400">
+            Featured products are temporarily unavailable.
+          </p>
+        )}
         <div className="flex justify-center">
           <Link
             href={PRODUCTS_ROUTE}
