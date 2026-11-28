@@ -1,38 +1,17 @@
-import config from "@/config/config";
-import formatQuery from "@/utils/queryFormatter";
-import axios from "axios";
+"use client";
 
-export const getProducts = async (query) => {
-  const filter = formatQuery(query?.filter);
+import api from "./api";
 
-  const response = await axios.get(`${config.apiUrl}/api/products?${filter}`);
-
-  return response.data;
+export const addProduct = async (data) => {
+  return await api.post(`/api/products`, data);
 };
 
-export const getProductById = async (id) => {
-  const response = await axios.get(`${config.apiUrl}/api/products/${id}`);
-
-  return response.data;
+export const deleteProduct = async (id) => {
+  return await api.delete(`/api/products/${id}`);
 };
 
-export const getCategories = async () => {
-  const response = await axios.get(`${config.apiUrl}/api/products/categories`);
-
-  return response.data;
-};
-
-export const getBrands = async () => {
-  const response = await axios.get(`${config.apiUrl}/api/products/brands`);
-
-  return response.data;
-};
-
-export const getTotalCount = async () => {
-  const response = await axios.get(`${config.apiUrl}/api/products/total-count`);
-
-  return response.data;
-};
 export const updateProduct = async (id, data) => {
-  return await axios.put(`/api/products/${id}`, data);
+  return await api.put(`/api/products/${id}`, data);
 };
+
+//dry - don't repeat yourself
