@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 56" role="img">
+  <rect width="160" height="56" rx="12" fill="#eff6ff"/>
+  <text x="24" y="35" fill="#1d4ed8" font-family="Arial,sans-serif" font-size="22" font-weight="700">Go</text>
+  <text x="51" y="35" fill="#334155" font-family="Arial,sans-serif" font-size="22" font-weight="700">Pro</text>
+  <g fill="#1d4ed8"><rect x="99" y="21" width="9" height="15" rx="2"/><rect x="111" y="21" width="9" height="15" rx="2"/><rect x="123" y="21" width="9" height="15" rx="2"/><rect x="135" y="21" width="9" height="15" rx="2"/></g>
+</svg>

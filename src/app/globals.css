@@ -1,8 +1,15 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --primary: #069494;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
 }
 
 @theme inline {
@@ -10,17 +17,107 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-primary:var(--primary);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.partners-section {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(6 148 148 / 9%), transparent 52%),
+    linear-gradient(180deg, #f8fafc 0%, #fff 100%);
+}
+
+.dark .partners-section {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(6 148 148 / 16%), transparent 52%),
+    linear-gradient(180deg, #111827 0%, #111827 100%);
+}
+
+.partners-marquee {
+  position: relative;
+  overflow: hidden;
+  padding: 0.75rem 0;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.partners-track,
+.partners-group {
+  display: flex;
+  width: max-content;
+  align-items: center;
+}
+
+.partners-track {
+  animation: partners-scroll 38s linear infinite;
+}
+
+.partners-group {
+  flex-shrink: 0;
+  gap: 1rem;
+  padding-right: 1rem;
+}
+
+.partners-card {
+  display: flex;
+  width: 10.5rem;
+  height: 6.5rem;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid rgb(226 232 240 / 85%);
+  border-radius: 1.25rem;
+  background: rgb(255 255 255 / 88%);
+  padding: 1rem;
+  box-shadow: 0 8px 24px rgb(15 23 42 / 4%);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.partners-card:hover {
+  transform: translateY(-4px);
+  border-color: rgb(6 148 148 / 35%);
+  box-shadow: 0 16px 32px rgb(15 23 42 / 10%);
+}
+
+.partners-card img {
+  display: block;
+  width: 7rem;
+  height: 2.5rem;
+  max-width: 100%;
+  object-fit: contain;
+  opacity: 0.78;
+}
+
+.partners-card span {
+  color: #475569;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.dark .partners-card {
+  border-color: rgb(75 85 99 / 75%);
+  background: rgb(31 41 55 / 82%);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+}
+
+.dark .partners-card span {
+  color: #cbd5e1;
+}
+
+@keyframes partners-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partners-track {
+    animation: none;
+  }
 }

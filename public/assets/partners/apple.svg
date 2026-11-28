@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 56" role="img">
+  <rect width="160" height="56" rx="12" fill="#f8fafc"/>
+  <path d="M42 18c-4 0-7 3-8 7-2 8 3 18 8 18 2 0 3-1 5-1s3 1 5 1c3 0 5-4 7-7-5-2-6-9 0-12-2-3-5-5-9-5-3 0-5 2-7 2-1 0-2-3-1-5Zm3-2c0-4 3-7 7-8 0 4-3 7-7 8Z" fill="#475569"/>
+  <text x="72" y="36" fill="#334155" font-family="Arial,sans-serif" font-size="20" font-weight="700">Apple</text>
+</svg>

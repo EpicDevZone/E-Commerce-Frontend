@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 56" role="img">
+  <rect width="160" height="56" rx="12" fill="#f8fafc"/>
+  <path d="M24 19h18v18H24z" rx="5" fill="#334155"/>
+  <path d="m29 32 4-9 4 9m-6.5-3h5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+  <text x="52" y="37" fill="#1e293b" font-family="Georgia,serif" font-size="25" font-weight="700">SONY</text>
+</svg>
