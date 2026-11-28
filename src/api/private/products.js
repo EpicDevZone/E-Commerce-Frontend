@@ -33,3 +33,6 @@ export const getTotalCount = async () => {
 
   return response.data;
 };
+export const updateProduct = async (id, data) => {
+  return await axios.put(`/api/products/${id}`, data);
+};
