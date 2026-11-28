@@ -19,7 +19,7 @@ const Featured = async () => {
   return (
     <section
       id="clothes"
-      className="bg-gradient-to-b from-slate-50 to-white py-20 dark:from-gray-950 dark:to-gray-900 dark:text-white"
+      className="bg-linear-to-b from-slate-50 to-white py-20 dark:from-gray-950 dark:to-gray-900 dark:text-white"
     >
       <div className="container mx-auto px-4">
         <h2 className="text-center text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
