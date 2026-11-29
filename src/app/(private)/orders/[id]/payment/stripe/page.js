@@ -70,7 +70,7 @@ function CheckoutForm() {
     <section className="container mx-auto px-4 py-24">
       <div className="flex flex-col gap-4 max-w-xl mx-auto p-8 rounded-lg shadow-md">
         <Image
-          src="/assets/images/stripe.webp"
+          src="/assets/images/stripe.svg"
           alt="Stripe Logo"
           width={200}
           height={100}

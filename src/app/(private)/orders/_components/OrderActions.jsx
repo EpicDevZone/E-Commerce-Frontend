@@ -74,7 +74,7 @@ const OrderActions = ({ id, status }) => {
         className="flex items-center gap-2.5 px-3.5 py-2 text-slate-900 text-sm font-medium rounded-md bg-white border border-indigo-500 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-50 dark:bg-gray-800 dark:hover:bg-neutral-700 dark:border-neutral-700"
       >
         <Image
-          src="/assets/images/stripe.webp"
+          src="/assets/images/stripe.svg"
           alt="Stripe Logo"
           width={200}
           height={100}
