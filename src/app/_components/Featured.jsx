@@ -26,8 +26,7 @@ const Featured = async () => {
           Featured Products
         </h2>
         <p className="mx-auto max-w-2xl py-3 text-center leading-7 text-slate-500 dark:text-gray-400">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae
-          rerum quas distinctio vitae id est ex provident nam quam omnis?
+          Discover popular picks selected for work, entertainment, and everyday use.
         </p>
         <div className="grid grid-cols-1 gap-6 py-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {products.map((product) => (

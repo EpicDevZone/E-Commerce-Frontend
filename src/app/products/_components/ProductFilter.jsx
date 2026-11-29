@@ -2,53 +2,69 @@
 
 import useFilterStore from "@/stores/filterStore";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import {
+  DEFAULT_PRODUCT_FILTER,
+  filterUrl,
+  parseFilter,
+} from "@/utils/queryFormatter";
 
-const ProductFilter = ({ categories, brands }) => {
-  const [categoryFilter, setCategoryFilter] = useState("");
-  const [brandsFilter, setBrandsFilter] = useState([]);
-  const [minPrice, setMinPrice] = useState();
-  const [maxPrice, setMaxPrice] = useState();
-  const [search, setSearch] = useState("");
-
+const ProductFilter = ({ categories, brands, initialFilter }) => {
+  const router = useRouter();
+  const initialValues = parseFilter(initialFilter);
+  const [filters, setFilters] = useState(() => ({
+    category: initialValues.category ?? "",
+    brands: String(initialValues.brands ?? "").split(",").filter(Boolean),
+    name: initialValues.name ?? "",
+    min: initialValues.min ?? "",
+    max: initialValues.max ?? "",
+  }));
   const showFilter = useFilterStore((state) => state.showFilter);
+  const toggleFilter = useFilterStore((state) => state.toggleFilter);
 
-  const { toggleFilter } = useFilterStore.getState();
-  const { setFilter } = useFilterStore.getState();
-  const filter = useFilterStore((state) => state.filter);
-
-  function handleBrandsFilter(brand) {
-    // on checking a brand, add to list
-    // rechecking the brand should remove from the list
-    // don't create the brands list on selecting an item
-
-    setBrandsFilter((prev) => {
-      return prev.includes(brand)
-        ? prev.filter((item) => item != brand)
-        : [...prev, brand];
+  useEffect(() => {
+    const values = parseFilter(initialFilter);
+    setFilters({
+      category: values.category ?? "",
+      brands: String(values.brands ?? "").split(",").filter(Boolean),
+      name: values.name ?? "",
+      min: values.min ?? "",
+      max: values.max ?? "",
     });
+  }, [initialFilter]);
+
+  function updateFilter(key, value) {
+    setFilters({ ...filters, [key]: value });
   }
 
-  const router = useRouter();
+  function toggleBrand(brand) {
+    const selected = filters.brands.includes(brand)
+      ? filters.brands.filter((item) => item !== brand)
+      : [...filters.brands, brand];
+    updateFilter("brands", selected);
+  }
 
   function filterProducts() {
-    const filterData = {
-      category: categoryFilter,
-      brands: brandsFilter.join(","),
-      name: search,
-      min: minPrice,
-      max: maxPrice,
+    const query = {
+      ...DEFAULT_PRODUCT_FILTER,
+      ...initialValues,
+      ...filters,
+      category: filters.category.trim(),
+      brands: filters.brands.join(","),
+      name: filters.name.trim(),
     };
-
-    setFilter({ ...filter, ...filterData });
-
-    router.push(`?filter=${JSON.stringify({ ...filter, ...filterData })}`);
+    router.push(filterUrl(query));
+    toggleFilter(false);
   }
 
   function clearFilters() {
-    setFilter({});
-
-    router.push(`?filter=`);
+    const query = {
+      limit: initialValues.limit ?? DEFAULT_PRODUCT_FILTER.limit,
+      sort: initialValues.sort ?? DEFAULT_PRODUCT_FILTER.sort,
+    };
+    setFilters({ category: "", brands: [], name: "", min: "", max: "" });
+    router.push(filterUrl(query));
+    toggleFilter(false);
   }
 
   return (
@@ -88,7 +104,8 @@ const ProductFilter = ({ categories, brands }) => {
                     id="search"
                     name="search"
                     placeholder="Search..."
-                    onChange={(event) => setSearch(event.target.value)}
+                    value={filters.name}
+                    onChange={(event) => updateFilter("name", event.target.value)}
                     className="text-sm text-slate-900 dark:text-slate-50 w-full outline-none"
                   />
                   <svg
@@ -112,8 +129,9 @@ const ProductFilter = ({ categories, brands }) => {
 
               <div className="max-w-sm mx-auto">
                 <select
+                  value={filters.category}
                   id="categories"
-                  onChange={(event) => setCategoryFilter(event.target.value)}
+                  onChange={(event) => updateFilter("category", event.target.value)}
                   className="mt-4 bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                 >
                   <option value={""}>Choose category</option>
@@ -142,10 +160,9 @@ const ProductFilter = ({ categories, brands }) => {
                         type="checkbox"
                         id={brand}
                         name="brand"
-                        defaultValue={brand}
-                        onChange={(event) =>
-                          handleBrandsFilter(event.target.value)
-                        }
+                        value={brand}
+                        checked={filters.brands.includes(brand)}
+                        onChange={() => toggleBrand(brand)}
                       />
                       <span className="text-sm text-slate-900 dark:text-slate-50">
                         {brand}
@@ -176,12 +193,14 @@ const ProductFilter = ({ categories, brands }) => {
                   <input
                     type="number"
                     id="min-input"
-                    onChange={(event) => setMinPrice(event.target.value)}
+                    min="0"
+                    value={filters.min}
+                    onChange={(event) => updateFilter("min", event.target.value)}
                     className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                     placeholder={1000}
                   />
                 </div>
-                <form className="max-w-sm mx-auto">
+                <div className="max-w-sm mx-auto">
                   <label
                     htmlFor="max-input"
                     className="block mt-2 text-sm font-medium text-gray-900 dark:text-white"
@@ -191,11 +210,13 @@ const ProductFilter = ({ categories, brands }) => {
                   <input
                     type="number"
                     id="max-input"
-                    onChange={(event) => setMaxPrice(event.target.value)}
+                    min="0"
+                    value={filters.max}
+                    onChange={(event) => updateFilter("max", event.target.value)}
                     className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                     placeholder={100000}
                   />
-                </form>
+                </div>
               </div>
             </fieldset>
           </div>

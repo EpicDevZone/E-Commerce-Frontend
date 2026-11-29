@@ -3,7 +3,10 @@ import api from "./api";
 const normalizeOrders = (data) => {
   if (Array.isArray(data)) return data;
   if (Array.isArray(data?.orders)) return data.orders;
-  if (Array.isArray(data?.data)) return data.data;
+  if (Array.isArray(data?.data?.orders)) return data.data.orders;
+  if (data?.data && typeof data.data === "object") {
+    return normalizeOrders(data.data);
+  }
   return [];
 };
 
@@ -24,7 +27,12 @@ export const getOrdersByMerchant = async () => {
 };
 
 export const getOrdersByUser = async (status) => {
-  const response = await api.get(`/api/orders/users?status=${status}`);
+  const query = new URLSearchParams();
+  if (status) query.set("status", status);
+
+  const response = await api.get(
+    `/api/orders/users${query.size ? `?${query.toString()}` : ""}`,
+  );
 
   return normalizeOrders(response.data);
 };

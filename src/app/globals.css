@@ -26,6 +26,14 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+.language-switcher {
+  color-scheme: light;
+}
+
+.dark .language-switcher {
+  color-scheme: dark;
+}
+
 .partners-section {
   overflow: hidden;
   background:
@@ -54,7 +62,11 @@ body {
 }
 
 .partners-track {
-  animation: partners-scroll 38s linear infinite;
+  animation: partners-scroll 80s linear infinite;
+}
+
+.partners-marquee:hover .partners-track {
+  animation-play-state: paused;
 }
 
 .partners-group {

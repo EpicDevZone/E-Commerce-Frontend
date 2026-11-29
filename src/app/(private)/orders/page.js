@@ -18,12 +18,45 @@ const OrdersPage = () => {
   const status = searchParams.get("status");
 
   useEffect(() => {
-    getOrdersByUser(status ?? "")
-      .then((data) => setOrders(Array.isArray(data) ? data : []))
-      .catch((error) => {
-        toast.error(error.response.data?.message);
-        console.log(error);
-      });
+    let active = true;
+
+    async function loadOrders() {
+      try {
+        const requestedOrders = await getOrdersByUser(status ?? "");
+        let filteredOrders = status
+          ? requestedOrders.filter(
+              (order) =>
+                String(order.status).toUpperCase() === status.toUpperCase(),
+            )
+          : requestedOrders;
+
+        // If the API returns no matches, retry with the full order list so the
+        // page can still apply the selected status filter itself.
+        if (status && filteredOrders.length === 0) {
+          const allOrders = await getOrdersByUser();
+          filteredOrders = allOrders.filter(
+            (order) =>
+              String(order.status).toUpperCase() === status.toUpperCase(),
+          );
+        }
+
+        if (active) setOrders(filteredOrders);
+      } catch (error) {
+        if (active) {
+          toast.error(
+            error.response?.data?.message ||
+              error.message ||
+              "Unable to load orders.",
+          );
+        }
+      }
+    }
+
+    loadOrders();
+
+    return () => {
+      active = false;
+    };
   }, [status]);
 
   return (

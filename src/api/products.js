@@ -3,7 +3,7 @@ import formatQuery from "@/utils/queryFormatter";
 import axios from "axios";
 
 export const getProducts = async (query) => {
-  const filter = formatQuery(query?.filter);
+  const filter = formatQuery(query);
 
   const response = await axios.get(`${config.apiUrl}/api/products?${filter}`);
 

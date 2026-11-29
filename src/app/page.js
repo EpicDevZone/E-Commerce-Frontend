@@ -1,453 +1,115 @@
 import Image from "next/image";
-import Featured from "./_components/Featured";
-import Premium from "./_components/Premium";
 import Link from "next/link";
 import { CONTACT_ROUTE } from "@/constants/routes";
+import Featured from "./_components/Featured";
 import Hero from "./_components/Hero";
+import Premium from "./_components/Premium";
+
+const partners = [
+  { name: "Apple", logo: "/assets/partners/apple.svg" },
+  { name: "Samsung", logo: "/assets/partners/samsung.svg" },
+  { name: "Sony", logo: "/assets/partners/sony.svg" },
+  { name: "Canon", logo: "/assets/partners/canon.svg" },
+  { name: "Bose", logo: "/assets/partners/bose.svg" },
+  { name: "Logitech", logo: "/assets/partners/logitech.svg" },
+  { name: "JBL", logo: "/assets/partners/jbl.svg" },
+  { name: "GoPro", logo: "/assets/partners/gopro.svg" },
+  { name: "Dell", logo: "/assets/partners/dell.svg" },
+  { name: "HP", logo: "/assets/partners/hp.svg" },
+  { name: "Lenovo", logo: "/assets/partners/lenovo.svg" },
+  { name: "ASUS", logo: "/assets/partners/asus.svg" },
+  { name: "LG", logo: "/assets/partners/lg.svg" },
+  { name: "Xiaomi", logo: "/assets/partners/xiaomi.svg" },
+  { name: "Microsoft", logo: "/assets/partners/microsoft.svg" },
+  { name: "Razer", logo: "/assets/partners/razer.svg" },
+];
+
+function PartnerGroup({ duplicate = false }) {
+  return (
+    <div className="partners-group" aria-hidden={duplicate}>
+      {partners.map(({ name, logo }) => (
+        <div className="partners-card" key={name}>
+          {logo ? (
+            <Image src={logo} alt={`${name} logo`} width={120} height={42} />
+          ) : null}
+          <span>{name}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 function HomePage() {
   return (
     <>
       <Hero />
-      <section id="partners" className="py-16 dark:bg-gray-900 dark:text-white">
-        <h2 className="text-center text-3xl font-semibold">
-          Our Trusted Parners
-        </h2>
-        <p className="text-center py-2">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae
-          rerum quas distinctio vitae id est ex provident nam quam omnis?
-        </p>
-        <div className="flex gap-10 overflow-scroll w-full py-8 px-4">
-          <div className="partners-card">
-            <img
-              src="assets/images/nike.png"
-              alt="Nike"
-              className="dark:hidden"
-            />
-            <img
-              src="assets/images/nike-light.png"
-              alt="Nike"
-              className="hidden dark:block"
-            />
-          </div>
-          <div className="partners-card">
-            <img
-              src="assets/images/adidas.png"
-              alt="Adidas"
-              className="dark:hidden"
-            />
-            <img
-              src="assets/images/adidas-light.png"
-              alt="Adidas"
-              className="hidden dark:block"
-            />
-          </div>
-          <div className="partners-card">
-            <img
-              src="assets/images/nike.png"
-              alt="Nike"
-              className="dark:hidden"
-            />
-            <img
-              src="assets/images/nike-light.png"
-              alt="Nike"
-              className="hidden dark:block"
-            />
-          </div>
-          <div className="partners-card">
-            <img
-              src="assets/images/adidas.png"
-              alt="Adidas"
-              className="dark:hidden"
-            />
-            <img
-              src="assets/images/adidas-light.png"
-              alt="Adidas"
-              className="hidden dark:block"
-            />
-          </div>
-          <div className="partners-card">
-            <img
-              src="assets/images/nike.png"
-              alt="Nike"
-              className="dark:hidden"
-            />
-            <img
-              src="assets/images/nike-light.png"
-              alt="Nike"
-              className="hidden dark:block"
-            />
-          </div>
-          <div className="partners-card">
-            <img
-              src="assets/images/adidas.png"
-              alt="Adidas"
-              className="dark:hidden"
-            />
-            <img
-              src="assets/images/adidas-light.png"
-              alt="Adidas"
-              className="hidden dark:block"
-            />
-          </div>
-          <div className="partners-card">
-            <img
-              src="assets/images/nike.png"
-              alt="Nike"
-              className="dark:hidden"
-            />
-            <img
-              src="assets/images/nike-light.png"
-              alt="Nike"
-              className="hidden dark:block"
-            />
-          </div>
-          <div className="partners-card">
-            <img
-              src="assets/images/adidas.png"
-              alt="Adidas"
-              className="dark:hidden"
-            />
-            <img
-              src="assets/images/adidas-light.png"
-              alt="Adidas"
-              className="hidden dark:block"
-            />
-          </div>
-          <div className="partners-card">
-            <img
-              src="assets/images/nike.png"
-              alt="Nike"
-              className="dark:hidden"
-            />
-            <img
-              src="assets/images/nike-light.png"
-              alt="Nike"
-              className="hidden dark:block"
-            />
-          </div>
-          <div className="partners-card">
-            <img
-              src="assets/images/adidas.png"
-              alt="Adidas"
-              className="dark:hidden"
-            />
-            <img
-              src="assets/images/adidas-light.png"
-              alt="Adidas"
-              className="hidden dark:block"
-            />
+
+      <section id="partners" className="partners-section py-16 dark:text-white">
+        <div className="container mx-auto px-4">
+          <h2 className="text-center text-3xl font-semibold">
+            Our Trusted Partners
+          </h2>
+          <p className="py-2 text-center text-slate-600 dark:text-slate-300">
+            Explore products from brands known for quality and innovation.
+          </p>
+        </div>
+        <div
+          className="partners-marquee"
+          role="region"
+          aria-label="Partner brands"
+        >
+          <div className="partners-track">
+            <PartnerGroup />
+            <PartnerGroup duplicate />
           </div>
         </div>
       </section>
 
       <Featured />
       <Premium />
-      <section id="cta" className="py-16 bg-primary">
+
+      <section className="bg-primary py-16 text-white">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl font-medium lg:text-5xl text-white">
-            Need assistance on your fashion? <br />
-            Feel free to reach us!
+          <h2 className="text-3xl font-semibold sm:text-4xl">
+            Need help finding the right tech?
           </h2>
-          <p className="text-gray-200 py-5">
-            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Architecto
-            nam voluptate dolorum saepe enim nesciunt minus quam repudiandae
-            totam, modi sequi, veritatis in? Culpa soluta corrupti adipisci
-            quisquam at rerum!
+          <p className="mx-auto max-w-2xl py-5 text-gray-100">
+            Contact our team for help with products, orders, or payments.
           </p>
           <Link
             href={CONTACT_ROUTE}
-            className="bg-white dark:bg-gray-800 px-10 py-3 text-primary rounded-2xl hover:underline"
+            className="rounded-2xl bg-white px-8 py-3 font-semibold text-primary hover:underline dark:bg-gray-800"
           >
-            Contact Us
+            Contact us
           </Link>
         </div>
       </section>
 
-      <section className="py-24 ">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-14 flex flex-col justify-center items-center sm:flex-row sm:items-center sm:justify-between max-sm:gap-8">
-            <h2 className="text-4xl text-center font-bold text-gray-900 lg:text-left">
-              Testimonials{" "}
-            </h2>
-            {/* Slider controls */}
-            <div className="flex items-center gap-8">
-              <button
-                id="slider-button-left"
-                className="swiper-button-prev group flex justify-center items-center border border-primary !w-12 !h-12 transition-all duration-500 rounded-full hover:bg-primary "
-                data-carousel-prev
-              >
-                <svg
-                  className="h-6 w-6 text-primary group-hover:text-white"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M20.9999 12L4.99992 12M9.99992 6L4.70703 11.2929C4.3737 11.6262 4.20703 11.7929 4.20703 12C4.20703 12.2071 4.3737 12.3738 4.70703 12.7071L9.99992 18"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </button>
-              <button
-                id="slider-button-right"
-                className="swiper-button-next group flex justify-center items-center border border-primary !w-12 !h-12 transition-all duration-500 rounded-full hover:bg-primary"
-                data-carousel-next
-              >
-                <svg
-                  className="h-6 w-6 text-primary group-hover:text-white"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M3 12L19 12M14 18L19.2929 12.7071C19.6262 12.3738 19.7929 12.2071 19.7929 12C19.7929 11.7929 19.6262 11.6262 19.2929 11.2929L14 6"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </button>
-            </div>
+      <section className="bg-slate-50 py-16 dark:bg-gray-950">
+        <div className="container mx-auto grid gap-6 px-4 text-center sm:grid-cols-3">
+          <div className="rounded-2xl bg-white p-6 shadow-sm dark:bg-gray-900">
+            <h3 className="font-semibold text-slate-900 dark:text-white">
+              Quality products
+            </h3>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+              Shop a thoughtful range of electronics and everyday accessories.
+            </p>
           </div>
-          {/*Slider wrapper*/}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 justify-center items-center gap-8">
-            <div className="swiper-slide group bg-white border border-solid h-auto border-gray-300 rounded-2xl p-6 transition-all duration-500 w-full hover:border-primary slide-active:border-primary">
-              <div className="flex items-center mb-9 gap-2 text-amber-500 transition-all duration-500  group-hover:text-primary swiper-slide-active:text-primary">
-                <svg
-                  className="w-5 h-5"
-                  viewBox="0 0 18 17"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M8.10326 1.31699C8.47008 0.57374 9.52992 0.57374 9.89674 1.31699L11.7063 4.98347C11.8519 5.27862 12.1335 5.48319 12.4592 5.53051L16.5054 6.11846C17.3256 6.23765 17.6531 7.24562 17.0596 7.82416L14.1318 10.6781C13.8961 10.9079 13.7885 11.2389 13.8442 11.5632L14.5353 15.5931C14.6754 16.41 13.818 17.033 13.0844 16.6473L9.46534 14.7446C9.17402 14.5915 8.82598 14.5915 8.53466 14.7446L4.91562 16.6473C4.18199 17.033 3.32456 16.41 3.46467 15.5931L4.15585 11.5632C4.21148 11.2389 4.10393 10.9079 3.86825 10.6781L0.940384 7.82416C0.346867 7.24562 0.674378 6.23765 1.4946 6.11846L5.54081 5.53051C5.86652 5.48319 6.14808 5.27862 6.29374 4.98347L8.10326 1.31699Z"
-                    fill="currentColor"
-                  />
-                </svg>
-                <svg
-                  className="w-5 h-5"
-                  viewBox="0 0 18 17"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M8.10326 1.31699C8.47008 0.57374 9.52992 0.57374 9.89674 1.31699L11.7063 4.98347C11.8519 5.27862 12.1335 5.48319 12.4592 5.53051L16.5054 6.11846C17.3256 6.23765 17.6531 7.24562 17.0596 7.82416L14.1318 10.6781C13.8961 10.9079 13.7885 11.2389 13.8442 11.5632L14.5353 15.5931C14.6754 16.41 13.818 17.033 13.0844 16.6473L9.46534 14.7446C9.17402 14.5915 8.82598 14.5915 8.53466 14.7446L4.91562 16.6473C4.18199 17.033 3.32456 16.41 3.46467 15.5931L4.15585 11.5632C4.21148 11.2389 4.10393 10.9079 3.86825 10.6781L0.940384 7.82416C0.346867 7.24562 0.674378 6.23765 1.4946 6.11846L5.54081 5.53051C5.86652 5.48319 6.14808 5.27862 6.29374 4.98347L8.10326 1.31699Z"
-                    fill="currentColor"
-                  />
-                </svg>
-                <svg
-                  className="w-5 h-5"
-                  viewBox="0 0 18 17"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M8.10326 1.31699C8.47008 0.57374 9.52992 0.57374 9.89674 1.31699L11.7063 4.98347C11.8519 5.27862 12.1335 5.48319 12.4592 5.53051L16.5054 6.11846C17.3256 6.23765 17.6531 7.24562 17.0596 7.82416L14.1318 10.6781C13.8961 10.9079 13.7885 11.2389 13.8442 11.5632L14.5353 15.5931C14.6754 16.41 13.818 17.033 13.0844 16.6473L9.46534 14.7446C9.17402 14.5915 8.82598 14.5915 8.53466 14.7446L4.91562 16.6473C4.18199 17.033 3.32456 16.41 3.46467 15.5931L4.15585 11.5632C4.21148 11.2389 4.10393 10.9079 3.86825 10.6781L0.940384 7.82416C0.346867 7.24562 0.674378 6.23765 1.4946 6.11846L5.54081 5.53051C5.86652 5.48319 6.14808 5.27862 6.29374 4.98347L8.10326 1.31699Z"
-                    fill="currentColor"
-                  />
-                </svg>
-                <svg
-                  className="w-5 h-5"
-                  viewBox="0 0 18 17"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M8.10326 1.31699C8.47008 0.57374 9.52992 0.57374 9.89674 1.31699L11.7063 4.98347C11.8519 5.27862 12.1335 5.48319 12.4592 5.53051L16.5054 6.11846C17.3256 6.23765 17.6531 7.24562 17.0596 7.82416L14.1318 10.6781C13.8961 10.9079 13.7885 11.2389 13.8442 11.5632L14.5353 15.5931C14.6754 16.41 13.818 17.033 13.0844 16.6473L9.46534 14.7446C9.17402 14.5915 8.82598 14.5915 8.53466 14.7446L4.91562 16.6473C4.18199 17.033 3.32456 16.41 3.46467 15.5931L4.15585 11.5632C4.21148 11.2389 4.10393 10.9079 3.86825 10.6781L0.940384 7.82416C0.346867 7.24562 0.674378 6.23765 1.4946 6.11846L5.54081 5.53051C5.86652 5.48319 6.14808 5.27862 6.29374 4.98347L8.10326 1.31699Z"
-                    fill="currentColor"
-                  />
-                </svg>
-                <svg
-                  className="w-5 h-5"
-                  viewBox="0 0 18 17"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M8.10326 1.31699C8.47008 0.57374 9.52992 0.57374 9.89674 1.31699L11.7063 4.98347C11.8519 5.27862 12.1335 5.48319 12.4592 5.53051L16.5054 6.11846C17.3256 6.23765 17.6531 7.24562 17.0596 7.82416L14.1318 10.6781C13.8961 10.9079 13.7885 11.2389 13.8442 11.5632L14.5353 15.5931C14.6754 16.41 13.818 17.033 13.0844 16.6473L9.46534 14.7446C9.17402 14.5915 8.82598 14.5915 8.53466 14.7446L4.91562 16.6473C4.18199 17.033 3.32456 16.41 3.46467 15.5931L4.15585 11.5632C4.21148 11.2389 4.10393 10.9079 3.86825 10.6781L0.940384 7.82416C0.346867 7.24562 0.674378 6.23765 1.4946 6.11846L5.54081 5.53051C5.86652 5.48319 6.14808 5.27862 6.29374 4.98347L8.10326 1.31699Z"
-                    fill="currentColor"
-                  />
-                </svg>
-              </div>
-              <p className="text-lg text-gray-500 leading-8 h-24 transition-all duration-500 mb-9 group-hover:text-gray-800">
-                Pagedone is simply the best tool of investment in the market
-                right now.
-              </p>
-              <div className="flex items-center gap-5">
-                <img
-                  className="rounded-full object-cover"
-                  src="https://pagedone.io/asset/uploads/1696229969.png"
-                  alt="avatar"
-                />
-                <div className="grid gap-1">
-                  <h5 className="text-gray-900 font-medium transition-all duration-500  group-hover:text-primary swiper-slide-active:text-primary">
-                    Jane D
-                  </h5>
-                  <span className="text-sm leading-6 text-gray-500">CEO </span>
-                </div>
-              </div>
-            </div>
-            <div className="swiper-slide group bg-white border border-solid border-gray-300 rounded-2xl p-6 transition-all duration-500 w-full hover:border-primary slide-active:border-primary">
-              <div className="flex items-center mb-9 gap-2 text-amber-500 transition-all duration-500  group-hover:text-primary swiper-slide-active:text-primary">
-                <svg
-                  className="w-5 h-5"
-                  viewBox="0 0 18 17"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M8.10326 1.31699C8.47008 0.57374 9.52992 0.57374 9.89674 1.31699L11.7063 4.98347C11.8519 5.27862 12.1335 5.48319 12.4592 5.53051L16.5054 6.11846C17.3256 6.23765 17.6531 7.24562 17.0596 7.82416L14.1318 10.6781C13.8961 10.9079 13.7885 11.2389 13.8442 11.5632L14.5353 15.5931C14.6754 16.41 13.818 17.033 13.0844 16.6473L9.46534 14.7446C9.17402 14.5915 8.82598 14.5915 8.53466 14.7446L4.91562 16.6473C4.18199 17.033 3.32456 16.41 3.46467 15.5931L4.15585 11.5632C4.21148 11.2389 4.10393 10.9079 3.86825 10.6781L0.940384 7.82416C0.346867 7.24562 0.674378 6.23765 1.4946 6.11846L5.54081 5.53051C5.86652 5.48319 6.14808 5.27862 6.29374 4.98347L8.10326 1.31699Z"
-                    fill="currentColor"
-                  />
-                </svg>
-                <svg
-                  className="w-5 h-5"
-                  viewBox="0 0 18 17"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M8.10326 1.31699C8.47008 0.57374 9.52992 0.57374 9.89674 1.31699L11.7063 4.98347C11.8519 5.27862 12.1335 5.48319 12.4592 5.53051L16.5054 6.11846C17.3256 6.23765 17.6531 7.24562 17.0596 7.82416L14.1318 10.6781C13.8961 10.9079 13.7885 11.2389 13.8442 11.5632L14.5353 15.5931C14.6754 16.41 13.818 17.033 13.0844 16.6473L9.46534 14.7446C9.17402 14.5915 8.82598 14.5915 8.53466 14.7446L4.91562 16.6473C4.18199 17.033 3.32456 16.41 3.46467 15.5931L4.15585 11.5632C4.21148 11.2389 4.10393 10.9079 3.86825 10.6781L0.940384 7.82416C0.346867 7.24562 0.674378 6.23765 1.4946 6.11846L5.54081 5.53051C5.86652 5.48319 6.14808 5.27862 6.29374 4.98347L8.10326 1.31699Z"
-                    fill="currentColor"
-                  />
-                </svg>
-                <svg
-                  className="w-5 h-5"
-                  viewBox="0 0 18 17"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M8.10326 1.31699C8.47008 0.57374 9.52992 0.57374 9.89674 1.31699L11.7063 4.98347C11.8519 5.27862 12.1335 5.48319 12.4592 5.53051L16.5054 6.11846C17.3256 6.23765 17.6531 7.24562 17.0596 7.82416L14.1318 10.6781C13.8961 10.9079 13.7885 11.2389 13.8442 11.5632L14.5353 15.5931C14.6754 16.41 13.818 17.033 13.0844 16.6473L9.46534 14.7446C9.17402 14.5915 8.82598 14.5915 8.53466 14.7446L4.91562 16.6473C4.18199 17.033 3.32456 16.41 3.46467 15.5931L4.15585 11.5632C4.21148 11.2389 4.10393 10.9079 3.86825 10.6781L0.940384 7.82416C0.346867 7.24562 0.674378 6.23765 1.4946 6.11846L5.54081 5.53051C5.86652 5.48319 6.14808 5.27862 6.29374 4.98347L8.10326 1.31699Z"
-                    fill="currentColor"
-                  />
-                </svg>
-                <svg
-                  className="w-5 h-5"
-                  viewBox="0 0 18 17"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M8.10326 1.31699C8.47008 0.57374 9.52992 0.57374 9.89674 1.31699L11.7063 4.98347C11.8519 5.27862 12.1335 5.48319 12.4592 5.53051L16.5054 6.11846C17.3256 6.23765 17.6531 7.24562 17.0596 7.82416L14.1318 10.6781C13.8961 10.9079 13.7885 11.2389 13.8442 11.5632L14.5353 15.5931C14.6754 16.41 13.818 17.033 13.0844 16.6473L9.46534 14.7446C9.17402 14.5915 8.82598 14.5915 8.53466 14.7446L4.91562 16.6473C4.18199 17.033 3.32456 16.41 3.46467 15.5931L4.15585 11.5632C4.21148 11.2389 4.10393 10.9079 3.86825 10.6781L0.940384 7.82416C0.346867 7.24562 0.674378 6.23765 1.4946 6.11846L5.54081 5.53051C5.86652 5.48319 6.14808 5.27862 6.29374 4.98347L8.10326 1.31699Z"
-                    fill="currentColor"
-                  />
-                </svg>
-                <svg
-                  className="w-5 h-5"
-                  viewBox="0 0 18 17"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M8.10326 1.31699C8.47008 0.57374 9.52992 0.57374 9.89674 1.31699L11.7063 4.98347C11.8519 5.27862 12.1335 5.48319 12.4592 5.53051L16.5054 6.11846C17.3256 6.23765 17.6531 7.24562 17.0596 7.82416L14.1318 10.6781C13.8961 10.9079 13.7885 11.2389 13.8442 11.5632L14.5353 15.5931C14.6754 16.41 13.818 17.033 13.0844 16.6473L9.46534 14.7446C9.17402 14.5915 8.82598 14.5915 8.53466 14.7446L4.91562 16.6473C4.18199 17.033 3.32456 16.41 3.46467 15.5931L4.15585 11.5632C4.21148 11.2389 4.10393 10.9079 3.86825 10.6781L0.940384 7.82416C0.346867 7.24562 0.674378 6.23765 1.4946 6.11846L5.54081 5.53051C5.86652 5.48319 6.14808 5.27862 6.29374 4.98347L8.10326 1.31699Z"
-                    fill="currentColor"
-                  />
-                </svg>
-              </div>
-              <p className="text-lg text-gray-500 leading-8 h-24 transition-all duration-500 mb-9  group-hover:text-gray-800">
-                I was hesitant to try pagedone at first, but I'm so glad I did -
-                it's exceeded all of my expectations.
-              </p>
-              <div className="flex items-center gap-5">
-                <img
-                  className="rounded-full object-cover"
-                  src="https://pagedone.io/asset/uploads/1696229994.png"
-                  alt="avatar"
-                />
-                <div className="grid gap-1">
-                  <h5 className="text-gray-900 font-medium transition-all duration-500  group-hover:text-primary swiper-slide-active:text-primary">
-                    Harsh P.
-                  </h5>
-                  <span className="text-sm leading-6 text-gray-500">
-                    Product Designer
-                  </span>
-                </div>
-              </div>
-            </div>
-            <div className="swiper-slide group bg-white border border-solid border-gray-300 rounded-2xl p-6 transition-all duration-500 w-full hover:border-primary ">
-              <div className="flex items-center mb-9 gap-2 text-amber-500 transition-all duration-500  group-hover:text-primary swiper-slide-active:text-primary">
-                <svg
-                  className="w-5 h-5"
-                  viewBox="0 0 18 17"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M8.10326 1.31699C8.47008 0.57374 9.52992 0.57374 9.89674 1.31699L11.7063 4.98347C11.8519 5.27862 12.1335 5.48319 12.4592 5.53051L16.5054 6.11846C17.3256 6.23765 17.6531 7.24562 17.0596 7.82416L14.1318 10.6781C13.8961 10.9079 13.7885 11.2389 13.8442 11.5632L14.5353 15.5931C14.6754 16.41 13.818 17.033 13.0844 16.6473L9.46534 14.7446C9.17402 14.5915 8.82598 14.5915 8.53466 14.7446L4.91562 16.6473C4.18199 17.033 3.32456 16.41 3.46467 15.5931L4.15585 11.5632C4.21148 11.2389 4.10393 10.9079 3.86825 10.6781L0.940384 7.82416C0.346867 7.24562 0.674378 6.23765 1.4946 6.11846L5.54081 5.53051C5.86652 5.48319 6.14808 5.27862 6.29374 4.98347L8.10326 1.31699Z"
-                    fill="currentColor"
-                  />
-                </svg>
-                <svg
-                  className="w-5 h-5"
-                  viewBox="0 0 18 17"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M8.10326 1.31699C8.47008 0.57374 9.52992 0.57374 9.89674 1.31699L11.7063 4.98347C11.8519 5.27862 12.1335 5.48319 12.4592 5.53051L16.5054 6.11846C17.3256 6.23765 17.6531 7.24562 17.0596 7.82416L14.1318 10.6781C13.8961 10.9079 13.7885 11.2389 13.8442 11.5632L14.5353 15.5931C14.6754 16.41 13.818 17.033 13.0844 16.6473L9.46534 14.7446C9.17402 14.5915 8.82598 14.5915 8.53466 14.7446L4.91562 16.6473C4.18199 17.033 3.32456 16.41 3.46467 15.5931L4.15585 11.5632C4.21148 11.2389 4.10393 10.9079 3.86825 10.6781L0.940384 7.82416C0.346867 7.24562 0.674378 6.23765 1.4946 6.11846L5.54081 5.53051C5.86652 5.48319 6.14808 5.27862 6.29374 4.98347L8.10326 1.31699Z"
-                    fill="currentColor"
-                  />
-                </svg>
-                <svg
-                  className="w-5 h-5"
-                  viewBox="0 0 18 17"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M8.10326 1.31699C8.47008 0.57374 9.52992 0.57374 9.89674 1.31699L11.7063 4.98347C11.8519 5.27862 12.1335 5.48319 12.4592 5.53051L16.5054 6.11846C17.3256 6.23765 17.6531 7.24562 17.0596 7.82416L14.1318 10.6781C13.8961 10.9079 13.7885 11.2389 13.8442 11.5632L14.5353 15.5931C14.6754 16.41 13.818 17.033 13.0844 16.6473L9.46534 14.7446C9.17402 14.5915 8.82598 14.5915 8.53466 14.7446L4.91562 16.6473C4.18199 17.033 3.32456 16.41 3.46467 15.5931L4.15585 11.5632C4.21148 11.2389 4.10393 10.9079 3.86825 10.6781L0.940384 7.82416C0.346867 7.24562 0.674378 6.23765 1.4946 6.11846L5.54081 5.53051C5.86652 5.48319 6.14808 5.27862 6.29374 4.98347L8.10326 1.31699Z"
-                    fill="currentColor"
-                  />
-                </svg>
-                <svg
-                  className="w-5 h-5"
-                  viewBox="0 0 18 17"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M8.10326 1.31699C8.47008 0.57374 9.52992 0.57374 9.89674 1.31699L11.7063 4.98347C11.8519 5.27862 12.1335 5.48319 12.4592 5.53051L16.5054 6.11846C17.3256 6.23765 17.6531 7.24562 17.0596 7.82416L14.1318 10.6781C13.8961 10.9079 13.7885 11.2389 13.8442 11.5632L14.5353 15.5931C14.6754 16.41 13.818 17.033 13.0844 16.6473L9.46534 14.7446C9.17402 14.5915 8.82598 14.5915 8.53466 14.7446L4.91562 16.6473C4.18199 17.033 3.32456 16.41 3.46467 15.5931L4.15585 11.5632C4.21148 11.2389 4.10393 10.9079 3.86825 10.6781L0.940384 7.82416C0.346867 7.24562 0.674378 6.23765 1.4946 6.11846L5.54081 5.53051C5.86652 5.48319 6.14808 5.27862 6.29374 4.98347L8.10326 1.31699Z"
-                    fill="currentColor"
-                  />
-                </svg>
-                <svg
-                  className="w-5 h-5"
-                  viewBox="0 0 18 17"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M8.10326 1.31699C8.47008 0.57374 9.52992 0.57374 9.89674 1.31699L11.7063 4.98347C11.8519 5.27862 12.1335 5.48319 12.4592 5.53051L16.5054 6.11846C17.3256 6.23765 17.6531 7.24562 17.0596 7.82416L14.1318 10.6781C13.8961 10.9079 13.7885 11.2389 13.8442 11.5632L14.5353 15.5931C14.6754 16.41 13.818 17.033 13.0844 16.6473L9.46534 14.7446C9.17402 14.5915 8.82598 14.5915 8.53466 14.7446L4.91562 16.6473C4.18199 17.033 3.32456 16.41 3.46467 15.5931L4.15585 11.5632C4.21148 11.2389 4.10393 10.9079 3.86825 10.6781L0.940384 7.82416C0.346867 7.24562 0.674378 6.23765 1.4946 6.11846L5.54081 5.53051C5.86652 5.48319 6.14808 5.27862 6.29374 4.98347L8.10326 1.31699Z"
-                    fill="currentColor"
-                  />
-                </svg>
-              </div>
-              <p className="text-lg text-gray-500 leading-8 h-24 transition-all duration-500 mb-9 group-hover:text-gray-800 ">
-                Pagedone stands out as the most user-friendly and effective
-                solution I've ever used.
-              </p>
-              <div className="flex items-center gap-5">
-                <img
-                  className="rounded-full object-cover"
-                  src="https://pagedone.io/asset/uploads/1696230027.png"
-                  alt="avatar"
-                />
-                <div className="grid gap-1">
-                  <h5 className="text-gray-900 font-medium transition-all duration-500 group-hover:text-primary swiper-slide-active:text-primary">
-                    Alex K.
-                  </h5>
-                  <span className="text-sm leading-6 text-gray-500">
-                    Design Lead
-                  </span>
-                </div>
-              </div>
-            </div>
+          <div className="rounded-2xl bg-white p-6 shadow-sm dark:bg-gray-900">
+            <h3 className="font-semibold text-slate-900 dark:text-white">
+              Easy ordering
+            </h3>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+              Keep track of your cart and order history in one place.
+            </p>
+          </div>
+          <div className="rounded-2xl bg-white p-6 shadow-sm dark:bg-gray-900">
+            <h3 className="font-semibold text-slate-900 dark:text-white">
+              Helpful support
+            </h3>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+              Reach out whenever you need assistance with your order.
+            </p>
           </div>
         </div>
       </section>

@@ -1,35 +1,38 @@
 "use client";
 
-import useFilterStore from "@/stores/filterStore";
 import { useRouter } from "next/navigation";
+import { DEFAULT_PRODUCT_FILTER, filterUrl, parseFilter } from "@/utils/queryFormatter";
 
-const ProductSort = () => {
+const sorts = [
+  ["Latest", { createdAt: -1 }],
+  ["Name: A - Z", { name: 1 }],
+  ["Name: Z - A", { name: -1 }],
+  ["Price: Low - High", { price: 1 }],
+  ["Price: High - Low", { price: -1 }],
+];
+
+const ProductSort = ({ initialFilter }) => {
   const router = useRouter();
-
-  const { setFilter } = useFilterStore.getState();
-  const filter = useFilterStore((state) => state.filter);
+  const filters = { ...DEFAULT_PRODUCT_FILTER, ...parseFilter(initialFilter) };
+  const sortValue = typeof filters.sort === "string"
+    ? filters.sort
+    : JSON.stringify(filters.sort);
 
   function sortProducts(sort) {
-    setFilter({ ...filter, sort });
-
-    router.push(`?filter=${JSON.stringify({ ...filter, sort })}`);
+    router.push(filterUrl({ ...filters, sort }));
   }
 
   return (
     <select
+      value={sortValue}
       onChange={(event) => sortProducts(event.target.value)}
-      defaultValue={JSON.stringify({ createdAt: -1 })}
-      className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+      className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white"
     >
-      <option value={JSON.stringify({ createdAt: -1 })}>Sort by: Latest</option>
-      <option value={JSON.stringify({ name: 1 })}>Sort by Name: A - Z</option>
-      <option value={JSON.stringify({ name: -1 })}>Sort by Name: Z - A</option>
-      <option value={JSON.stringify({ price: 1 })}>
-        Sort by Price: Low - High
-      </option>
-      <option value={JSON.stringify({ price: -1 })}>
-        Sort by Price: High - Low
-      </option>
+      {sorts.map(([label, value]) => (
+        <option key={label} value={JSON.stringify(value)}>
+          Sort by: {label}
+        </option>
+      ))}
     </select>
   );
 };

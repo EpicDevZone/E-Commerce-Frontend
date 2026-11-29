@@ -1,19 +1,34 @@
-function formatQuery(filter) {
-  let query = "";
+export const DEFAULT_PRODUCT_FILTER = {
+  limit: 10,
+  sort: JSON.stringify({ createdAt: -1 }),
+};
 
-  if (!filter) return "";
+export function parseFilter(query = {}) {
+  if (typeof query === "string") {
+    try {
+      return parseFilter(JSON.parse(query));
+    } catch {
+      return {};
+    }
+  }
 
-  const parsedFilter = JSON.parse(filter);
-
-  console.log(parsedFilter);
-
-  Object.entries(parsedFilter).map((param) => {
-    const [key, value] = param;
-
-    if (value) query += `${key}=${value}&`;
-  });
-
+  if (!query || typeof query !== "object" || Array.isArray(query)) return {};
+  if (query.filter) return parseFilter(query.filter);
   return query;
 }
 
-export default formatQuery;
+export function filterUrl(filter) {
+  const params = new URLSearchParams();
+
+  Object.entries(filter).forEach(([key, value]) => {
+    if (value !== undefined && value !== null && value !== "") {
+      params.set(key, String(value));
+    }
+  });
+
+  return `?${params.toString()}`;
+}
+
+export default function formatQuery(query) {
+  return filterUrl(parseFilter(query)).slice(1);
+}

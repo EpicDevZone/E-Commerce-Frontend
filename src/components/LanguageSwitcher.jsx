@@ -19,12 +19,14 @@ const LanguageSwitcher = () => {
 
   return (
     <select
-      defaultValue={language}
+      aria-label="Choose language"
+      value={language}
       onChange={(e) => changeLanguage(e.target.value)}
+      className="language-switcher rounded-md border border-slate-300 bg-white px-2 py-1 text-sm font-medium text-slate-900 outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-slate-600 dark:bg-gray-800 dark:text-white"
     >
-      <option value={"en"}>EN</option>
-      <option value={"ne"}>NE</option>
-      <option value={"fr"}>FR</option>
+      <option value="en">EN</option>
+      <option value="ne">NE</option>
+      <option value="fr">FR</option>
     </select>
   );
 };

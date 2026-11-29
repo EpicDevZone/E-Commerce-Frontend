@@ -9,7 +9,7 @@ function ServicesPage() {
             Choose your plan{" "}
           </h2>
           <p className="text-gray-500 text-center leading-6 mb-9">
-            7 Days free trial. No credit card required.
+            Try the plan for 7 days and explore its features.
           </p>
           {/*Switch*/}
           <div className="flex justify-center items-center gap-4 has-[input:checked]:[&_.monthly]:text-gray-500 has-[input:checked]:[&_.yearly]:text-gray-900">
