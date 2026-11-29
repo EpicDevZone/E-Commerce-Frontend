@@ -16,8 +16,15 @@ import { toast } from "react-toastify";
 import { useState } from "react";
 import Spinner from "@/components/Spinner";
 
+const getErrorMessage = (error) =>
+  error?.response?.data?.message ||
+  error?.response?.data?.error ||
+  error?.message ||
+  "Payment could not be completed. Please try again.";
+
 function CheckoutForm() {
   const [loading, setLoading] = useState(false);
+  const [cardComplete, setCardComplete] = useState(false);
 
   const params = useParams();
 
@@ -29,38 +36,54 @@ function CheckoutForm() {
   const router = useRouter();
 
   async function initStripePayment() {
+    if (!stripe || !elements) {
+      toast.error("Payment form is still loading. Please try again.");
+      return;
+    }
+
+    const card = elements.getElement(CardElement);
+    if (!card || !cardComplete) {
+      toast.error("Enter valid card details to continue.");
+      return;
+    }
+
     setLoading(true);
 
     try {
       const response = await payViaStripe(orderId);
+      const clientSecret =
+        response?.data?.client_secret ??
+        response?.data?.clientSecret ??
+        response?.data?.data?.client_secret ??
+        response?.data?.data?.clientSecret ??
+        response?.data?.paymentIntent?.client_secret ??
+        response?.data?.paymentIntent?.clientSecret;
 
-      const clientSecret = response.data.client_secret;
+      if (!clientSecret) {
+        throw new Error("The server did not return a Stripe payment secret.");
+      }
 
       const result = await stripe.confirmCardPayment(clientSecret, {
         payment_method: {
-          card: elements.getElement(CardElement),
+          card,
         },
       });
 
-      if (
-        result &&
-        result.paymentIntent &&
-        result?.paymentIntent?.status == "succeeded"
-      ) {
-        toast.success("Order confirmed");
+      if (result.error) {
+        throw new Error(result.error.message || "Your card was declined.");
+      }
 
-        await confirmOrder(orderId, {
-          status: "SUCCESS",
-        }).then(() => {
-          router.replace(ORDERS_ROUTE);
-        });
+      if (result.paymentIntent?.status === "succeeded") {
+        await confirmOrder(orderId, { status: "SUCCESS" });
+        toast.success("Order confirmed");
+        router.replace(ORDERS_ROUTE);
       } else {
-        toast.error(result.error.message);
+        throw new Error(
+          `Payment was not completed (status: ${result.paymentIntent?.status || "unknown"}).`,
+        );
       }
     } catch (error) {
-      console.log(error);
-
-      toast.error(error.response?.data?.message);
+      toast.error(getErrorMessage(error));
     } finally {
       setLoading(false);
     }
@@ -77,11 +100,26 @@ function CheckoutForm() {
           className="mx-auto mb-4"
         />
         <div className="border border-gray-300 p-4 rounded-md">
-          <CardElement />
+          <CardElement
+            onChange={(event) => setCardComplete(event.complete && !event.error)}
+            options={{
+              hidePostalCode: true,
+              style: {
+                base: {
+                  fontSize: "16px",
+                  color: "#1f2937",
+                  "::placeholder": { color: "#9ca3af" },
+                },
+                invalid: { color: "#dc2626" },
+              },
+            }}
+          />
         </div>
         <button
           onClick={initStripePayment}
-          className="flex gap-2  items-center justify-center w-full bg-primary text-white py-2 rounded-md"
+          type="button"
+          disabled={loading || !stripe || !cardComplete}
+          className="flex gap-2 items-center justify-center w-full bg-primary text-white py-2 rounded-md disabled:cursor-not-allowed disabled:opacity-50"
         >
           Submit {loading && <Spinner className="w-6 h-6 fill-primary" />}
         </button>
@@ -91,6 +129,14 @@ function CheckoutForm() {
 }
 
 const StripePaymentPage = () => {
+  if (!config.stripeKey) {
+    return (
+      <p className="container mx-auto px-4 py-24 text-center">
+        Card payments are not configured. Please contact the store.
+      </p>
+    );
+  }
+
   const stripePromise = loadStripe(config.stripeKey);
 
   return (
