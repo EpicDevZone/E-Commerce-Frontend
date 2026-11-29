@@ -3,6 +3,7 @@ import "./globals.css";
 import Footer from "@/components/Footer";
 import { ToastContainer } from "react-toastify";
 import MainLayout from "@/layouts/MainLayout";
+import { Suspense } from "react";
 
 export const metadata = {
   title: "Electro Shop",
@@ -13,7 +14,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <MainLayout>
-        <Header />
+        <Suspense fallback={null}>
+          <Header />
+        </Suspense>
         <main className="min-h-screen dark:bg-gray-900">{children}</main>
         <Footer />
         <ToastContainer position="top-center" autoClose={1500} />
