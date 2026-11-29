@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Featured from "./_components/Featured";
 import Premium from "./_components/Premium";
 import Link from "next/link";
@@ -5,67 +6,158 @@ import { CONTACT_ROUTE } from "@/constants/routes";
 import Hero from "./_components/Hero";
 
 function HomePage() {
-  const partners = [
-    { name: "Apple", logo: "apple" },
-    { name: "Samsung", logo: "samsung" },
-    { name: "Sony", logo: "sony" },
-    { name: "Bose", logo: "bose" },
-    { name: "Logitech", logo: "logitech" },
-    { name: "Canon", logo: "canon" },
-    { name: "GoPro", logo: "gopro" },
-    { name: "JBL", logo: "jbl" },
-  ];
-
   return (
     <>
       <Hero />
-      <section id="partners" className="partners-section py-20 dark:text-white">
-        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.24em] text-primary">Good company, great gear</p>
-          <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-            Our Trusted Partners
-          </h2>
-          <p className="mx-auto max-w-xl px-4 py-3 leading-7 text-slate-500 dark:text-gray-400">
-            The names behind the technology you love, selected for quality you can count on.
-          </p>
-        </div>
-        <div className="partners-marquee mt-8" aria-label="Our trusted technology partners">
-          <div className="partners-track">
-            {[0, 1].map((copy) => (
-              <div className="partners-group" key={copy} aria-hidden={copy === 1}>
-                {partners.map(({ name, logo }) => (
-                  <div className="partners-card" key={`${copy}-${name}`}>
-                    <img
-                      src={`/assets/partners/${logo}.svg`}
-                      alt={copy === 0 ? `${name} logo` : ""}
-                      width="112"
-                      height="40"
-                      draggable="false"
-                    />
-                    <span>{name}</span>
-                  </div>
-                ))}
-              </div>
-            ))}
+      <section id="partners" className="py-16 dark:bg-gray-900 dark:text-white">
+        <h2 className="text-center text-3xl font-semibold">
+          Our Trusted Parners
+        </h2>
+        <p className="text-center py-2">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae
+          rerum quas distinctio vitae id est ex provident nam quam omnis?
+        </p>
+        <div className="flex gap-10 overflow-scroll w-full py-8 px-4">
+          <div className="partners-card">
+            <img
+              src="assets/images/nike.png"
+              alt="Nike"
+              className="dark:hidden"
+            />
+            <img
+              src="assets/images/nike-light.png"
+              alt="Nike"
+              className="hidden dark:block"
+            />
+          </div>
+          <div className="partners-card">
+            <img
+              src="assets/images/adidas.png"
+              alt="Adidas"
+              className="dark:hidden"
+            />
+            <img
+              src="assets/images/adidas-light.png"
+              alt="Adidas"
+              className="hidden dark:block"
+            />
+          </div>
+          <div className="partners-card">
+            <img
+              src="assets/images/nike.png"
+              alt="Nike"
+              className="dark:hidden"
+            />
+            <img
+              src="assets/images/nike-light.png"
+              alt="Nike"
+              className="hidden dark:block"
+            />
+          </div>
+          <div className="partners-card">
+            <img
+              src="assets/images/adidas.png"
+              alt="Adidas"
+              className="dark:hidden"
+            />
+            <img
+              src="assets/images/adidas-light.png"
+              alt="Adidas"
+              className="hidden dark:block"
+            />
+          </div>
+          <div className="partners-card">
+            <img
+              src="assets/images/nike.png"
+              alt="Nike"
+              className="dark:hidden"
+            />
+            <img
+              src="assets/images/nike-light.png"
+              alt="Nike"
+              className="hidden dark:block"
+            />
+          </div>
+          <div className="partners-card">
+            <img
+              src="assets/images/adidas.png"
+              alt="Adidas"
+              className="dark:hidden"
+            />
+            <img
+              src="assets/images/adidas-light.png"
+              alt="Adidas"
+              className="hidden dark:block"
+            />
+          </div>
+          <div className="partners-card">
+            <img
+              src="assets/images/nike.png"
+              alt="Nike"
+              className="dark:hidden"
+            />
+            <img
+              src="assets/images/nike-light.png"
+              alt="Nike"
+              className="hidden dark:block"
+            />
+          </div>
+          <div className="partners-card">
+            <img
+              src="assets/images/adidas.png"
+              alt="Adidas"
+              className="dark:hidden"
+            />
+            <img
+              src="assets/images/adidas-light.png"
+              alt="Adidas"
+              className="hidden dark:block"
+            />
+          </div>
+          <div className="partners-card">
+            <img
+              src="assets/images/nike.png"
+              alt="Nike"
+              className="dark:hidden"
+            />
+            <img
+              src="assets/images/nike-light.png"
+              alt="Nike"
+              className="hidden dark:block"
+            />
+          </div>
+          <div className="partners-card">
+            <img
+              src="assets/images/adidas.png"
+              alt="Adidas"
+              className="dark:hidden"
+            />
+            <img
+              src="assets/images/adidas-light.png"
+              alt="Adidas"
+              className="hidden dark:block"
+            />
           </div>
         </div>
       </section>
 
       <Featured />
       <Premium />
-      <section id="cta" className="bg-gradient-to-br from-primary via-teal-700 to-slate-900 py-20">
-        <div className="container mx-auto rounded-[2rem] px-4 text-center">
-          <p className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-teal-100">Here when you need us</p>
-          <h2 className="text-4xl font-bold tracking-tight text-white lg:text-5xl">
+      <section id="cta" className="py-16 bg-primary">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-4xl font-medium lg:text-5xl text-white">
             Need assistance on your fashion? <br />
             Feel free to reach us!
           </h2>
-          <p className="mx-auto max-w-2xl py-5 leading-7 text-teal-50">
-            Our team is ready to help you find the right device and make every step of your shopping experience simple.
+          <p className="text-gray-200 py-5">
+            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Architecto
+            nam voluptate dolorum saepe enim nesciunt minus quam repudiandae
+            totam, modi sequi, veritatis in? Culpa soluta corrupti adipisci
+            quisquam at rerum!
           </p>
           <Link
             href={CONTACT_ROUTE}
-            className="inline-flex rounded-xl bg-white px-8 py-3 font-semibold text-primary shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl dark:bg-gray-950 dark:text-teal-300"
+            className="bg-white dark:bg-gray-800 px-10 py-3 text-primary rounded-2xl hover:underline"
           >
             Contact Us
           </Link>
@@ -124,7 +216,7 @@ function HomePage() {
           </div>
           {/*Slider wrapper*/}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 justify-center items-center gap-8">
-            <div className="swiper-slide group h-auto w-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-lg dark:border-gray-700 dark:bg-gray-800">
+            <div className="swiper-slide group bg-white border border-solid h-auto border-gray-300 rounded-2xl p-6 transition-all duration-500 w-full hover:border-primary slide-active:border-primary">
               <div className="flex items-center mb-9 gap-2 text-amber-500 transition-all duration-500  group-hover:text-primary swiper-slide-active:text-primary">
                 <svg
                   className="w-5 h-5"
@@ -200,7 +292,7 @@ function HomePage() {
                 </div>
               </div>
             </div>
-            <div className="swiper-slide group w-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-lg dark:border-gray-700 dark:bg-gray-800">
+            <div className="swiper-slide group bg-white border border-solid border-gray-300 rounded-2xl p-6 transition-all duration-500 w-full hover:border-primary slide-active:border-primary">
               <div className="flex items-center mb-9 gap-2 text-amber-500 transition-all duration-500  group-hover:text-primary swiper-slide-active:text-primary">
                 <svg
                   className="w-5 h-5"
@@ -278,7 +370,7 @@ function HomePage() {
                 </div>
               </div>
             </div>
-            <div className="swiper-slide group w-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-lg dark:border-gray-700 dark:bg-gray-800">
+            <div className="swiper-slide group bg-white border border-solid border-gray-300 rounded-2xl p-6 transition-all duration-500 w-full hover:border-primary ">
               <div className="flex items-center mb-9 gap-2 text-amber-500 transition-all duration-500  group-hover:text-primary swiper-slide-active:text-primary">
                 <svg
                   className="w-5 h-5"

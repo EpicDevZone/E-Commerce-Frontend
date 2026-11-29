@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import Header from "@/components/Header";
 import "./globals.css";
 import Footer from "@/components/Footer";
@@ -14,15 +13,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <MainLayout>
-        <Suspense fallback={null}>
-          <Header />
-        </Suspense>
-        <main className="min-h-screen dark:bg-gray-900">
-          <Suspense fallback={null}>{children}</Suspense>
-        </main>
-        <Suspense fallback={null}>
-          <Footer />
-        </Suspense>
+        <Header />
+        <main className="min-h-screen dark:bg-gray-900">{children}</main>
+        <Footer />
         <ToastContainer position="top-center" autoClose={1500} />
       </MainLayout>
     </html>
