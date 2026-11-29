@@ -13,7 +13,15 @@ import { ROLE_ADMIN, ROLE_MERCHANT } from "@/constants/userRoles";
 import useAuthStore from "@/stores/authStore";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { FaArrowRight, FaPlus } from "react-icons/fa6";
+import {
+  FaArrowRight,
+  FaBagShopping,
+  FaBox,
+  FaChartLine,
+  FaClock,
+  FaPlus,
+  FaUsers,
+} from "react-icons/fa6";
 
 const money = (value) =>
   `Rs. ${Number(value || 0).toLocaleString("en-IN", { maximumFractionDigits: 0 })}`;
@@ -171,10 +179,10 @@ export default function DashboardPage() {
       )}
 
       <section aria-label="Store summary" className="grid overflow-hidden rounded-lg border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800 sm:grid-cols-2 xl:grid-cols-4">
-        <SummaryItem label="Revenue this month" value={money(summary.revenue)} note="Based on orders placed this month" />
-        <SummaryItem label="Orders this month" value={summary.monthlyOrders.toLocaleString()} note="All statuses" />
-        <SummaryItem label={isAdmin ? "Users" : "Products"} value={(isAdmin ? users.length : products.length).toLocaleString()} note={isAdmin ? "Registered accounts" : `${lowStockProducts.length} with fewer than 10 in stock`} />
-        <SummaryItem label="Open orders" value={summary.openOrders.toLocaleString()} note="Pending, processing or confirmed" />
+        <SummaryItem Icon={FaChartLine} label="Revenue this month" value={money(summary.revenue)} note="Based on orders placed this month" />
+        <SummaryItem Icon={FaBagShopping} label="Orders this month" value={summary.monthlyOrders.toLocaleString()} note="All statuses" />
+        <SummaryItem Icon={isAdmin ? FaUsers : FaBox} label={isAdmin ? "Users" : "Products"} value={(isAdmin ? users.length : products.length).toLocaleString()} note={isAdmin ? "Registered accounts" : `${lowStockProducts.length} with fewer than 10 in stock`} />
+        <SummaryItem Icon={FaClock} label="Open orders" value={summary.openOrders.toLocaleString()} note="Pending, processing or confirmed" />
       </section>
 
       <section className="grid gap-5 xl:grid-cols-3">
@@ -272,10 +280,13 @@ export default function DashboardPage() {
   );
 }
 
-function SummaryItem({ label, value, note }) {
+function SummaryItem({ Icon, label, value, note }) {
   return (
     <div className="border-b border-gray-200 px-5 py-4 dark:border-gray-700 sm:border-r xl:border-b-0 last:border-r-0">
-      <p className="text-sm text-gray-500 dark:text-gray-400">{label}</p>
+      <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+        <Icon className="text-xs text-primary" aria-hidden="true" />
+        <span>{label}</span>
+      </div>
       <p className="mt-2 text-2xl font-medium">{value}</p>
       <p className="mt-1 text-xs text-gray-400 dark:text-gray-500">{note}</p>
     </div>
