@@ -13,14 +13,16 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <MainLayout>
-        <Suspense fallback={null}>
-          <Header />
-        </Suspense>
-        <main className="min-h-screen dark:bg-gray-900">{children}</main>
-        <Footer />
-        <ToastContainer position="top-center" autoClose={1500} />
-      </MainLayout>
+      <body>
+        <MainLayout>
+          <Suspense fallback={null}>
+            <Header />
+          </Suspense>
+          <main className="min-h-screen dark:bg-gray-900">{children}</main>
+          <Footer />
+          <ToastContainer position="top-center" autoClose={1500} />
+        </MainLayout>
+      </body>
     </html>
   );
 }
